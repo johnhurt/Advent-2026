@@ -4,9 +4,6 @@
 #   aoc.sh           scaffold + download today's puzzle (input & description)
 #   aoc.sh 1 | 2     submit today's part 1 or part 2 answer
 #   aoc.sh push      update README benchmarks, then commit & push (only if benchmarks succeed)
-#
-# Optional: append a day number to any command to override "today",
-# e.g. `aoc.sh 1 3` submits part 1 of day 3.
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -24,9 +21,6 @@ else
 fi
 
 CMD="${1:-}"
-if [[ $# -ge 2 ]]; then
-    DAY=$2
-fi
 
 case "$CMD" in
     "")
@@ -57,7 +51,7 @@ case "$CMD" in
         fi
         ;;
     *)
-        echo "usage: aoc.sh [1|2|push] [day]" >&2
+        echo "usage: aoc.sh [1|2|push]" >&2
         exit 1
         ;;
 esac
