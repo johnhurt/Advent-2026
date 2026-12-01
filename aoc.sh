@@ -45,7 +45,7 @@ case "$CMD" in
         if git diff --cached --quiet; then
             echo "Nothing to push."
         else
-            git commit -m "Day $DAY: update benchmarks"
+            git commit -m "Day $DAY"
             git push
             echo "✔ pushed"
         fi
