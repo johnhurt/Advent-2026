@@ -31,6 +31,7 @@ case "$CMD" in
             cargo scaffold "$DAY"
         fi
         cargo download "$DAY"
+        open "https://adventofcode.com/2026/day/$DAY"
         echo "🎄 Type \`aoc.sh 1\` when part one is solved."
         ;;
     1 | 2)
