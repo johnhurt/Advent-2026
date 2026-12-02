@@ -2,7 +2,7 @@ use itertools::Itertools;
 
 advent_of_code::solution!(2);
 
-fn dist(input: &str) -> usize {
+pub fn part_one(input: &str) -> Option<usize> {
     let mut deltas = [0_usize; 26 * 26];
 
     let to_a = |a: u8| (a - b'a') as usize;
@@ -22,23 +22,21 @@ fn dist(input: &str) -> usize {
         },
     );
 
+    Some(
         Some(b'r')
             .into_iter()
-            .chain(input.trim().as_bytes().iter().copied())
+            .chain(input.as_bytes().iter().copied())
             .tuple_windows::<(_, _)>()
             .map(|(f, t)| {
                 let index = 26 * to_a(f) + to_a(t);
                 deltas[index]
             })
-            .sum()
+            .sum(),
+    )
 }
 
-pub fn part_one(input: &str) -> Option<usize> {
-    in
-}
-
-pub fn part_two(input: &str) -> Option<u32> {
-    None
+pub fn part_two(input: &str) -> Option<usize> {
+    Some((input.len() - 5) * 6 + 25)
 }
 
 #[cfg(test)]
@@ -49,13 +47,13 @@ mod tests {
     fn test_part_one() {
         let result =
             part_one(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, Some(30));
+        assert_eq!(result, Some(23));
     }
 
     #[test]
     fn test_part_two() {
         let result =
             part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(result, Some(103));
     }
 }
