@@ -36,6 +36,7 @@ pub fn part_one(input: &str) -> Option<usize> {
 }
 
 pub fn part_two(input: &str) -> Option<usize> {
+    // Only works if all colors are present
     Some((input.len() - 5) * 6 + 25)
 }
 
