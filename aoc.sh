@@ -31,6 +31,11 @@ case "$CMD" in
             cargo scaffold "$DAY"
         fi
         cargo download "$DAY"
+        # strip trailing newline(s) from the downloaded input
+        INPUT="data/inputs/$(printf '%02d' "$DAY").txt"
+        if [[ -s $INPUT ]]; then
+            printf '%s' "$(cat "$INPUT")" > "$INPUT"
+        fi
         open "https://adventofcode.com/2026/day/$DAY"
         echo "🎄 Type \`aoc.sh 1\` when part one is solved."
         ;;
