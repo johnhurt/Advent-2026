@@ -323,6 +323,14 @@ impl<T> Grid<T> {
         col + row * self.width
     }
 
+    pub fn try_to_index(&self, col: i32, row: i32) -> Option<usize> {
+        (col >= 0
+            && row >= 0
+            && (col as usize) < self.width
+            && (row as usize) < self.height)
+            .then(|| self.to_index(col as usize, row as usize))
+    }
+
     pub fn ray(&self, index: usize, dir: FullCompass) -> RayIter<'_, T> {
         RayIter {
             grid: self,
