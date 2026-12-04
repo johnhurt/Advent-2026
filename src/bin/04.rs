@@ -77,7 +77,7 @@ pub fn part_one(input: &str) -> Option<u32> {
         input
             .lines()
             .map(|l| l.trim_matches('?').as_bytes())
-            .map(|line| dbg!(one_line(line)))
+            .map(|line| one_line(line))
             .sum(),
     )
 }
