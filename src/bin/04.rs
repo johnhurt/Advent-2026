@@ -20,34 +20,10 @@ fn check_repeat_at(len: usize, pattern: &[u8]) -> bool {
         })
 }
 
-fn check_repeat_len(
-    match_len: usize,
-    pattern: &[u8],
-    cache: &mut HashMap<usize, Vec<usize>>,
-) -> bool {
+fn check_repeat_len(match_len: usize, pattern: &[u8]) -> bool {
     let max_check = (pattern.len() - match_len as usize).min(match_len);
 
-    (0..max_check).all(|i| {
-        if cache
-            .get(&i)
-            .iter()
-            .flat_map(|v| v.iter())
-            .any(|old_len| match_len % old_len == 0)
-        {
-            return true;
-        }
-
-        let result = check_repeat_at(match_len, &pattern[i..]);
-
-        if result {
-            cache
-                .entry(i)
-                .and_modify(|v| v.push(match_len))
-                .or_insert(vec![match_len]);
-        }
-
-        result
-    })
+    (0..max_check).all(|i| check_repeat_at(match_len, &pattern[i..]))
 }
 
 fn one_line(pattern: &[u8]) -> u32 {
@@ -61,10 +37,8 @@ fn one_line(pattern: &[u8]) -> u32 {
         return 1;
     }
 
-    let mut cache = HashMap::new();
-
     for p in letters.len()..pattern.len() {
-        if check_repeat_len(p, pattern, &mut cache) {
+        if check_repeat_len(p, pattern) {
             return p as u32;
         }
     }
