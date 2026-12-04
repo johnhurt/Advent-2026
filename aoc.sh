@@ -47,6 +47,8 @@ case "$CMD" in
         # Regenerate README benchmark table; only push if every solution ran
         echo "⏱  Updating benchmarks..."
         cargo all --release --time
+        # the stars workflow commits straight to the remote — rebase on top of it
+        git pull --rebase --autostash
         git add -A
         if git diff --cached --quiet; then
             echo "Nothing to push."
