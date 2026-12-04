@@ -41,7 +41,7 @@ case "$CMD" in
         ;;
     1 | 2)
         echo "🚀 Submitting day $DAY part $CMD"
-        cargo solve "$DAY" --submit "$CMD"
+        cargo solve "$DAY" --release  --submit "$CMD"
         ;;
     push)
         # Regenerate README benchmark table; only push if every solution ran
