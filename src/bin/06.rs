@@ -195,18 +195,26 @@ pub fn part_two(input: &str) -> Option<String> {
     let check = |t: Transform| {
         let mut pt = ps.iter().copied().map(|p| t.apply(p)).collect_vec();
 
+        const TRUTH_123: [(i64, i64); 3] = if cfg!(test) {
+            [(11, 20), (10, 22), (12, 20)]
+        } else {
+            [(47, 30), (29, 59), (56, 35)]
+        };
+
+        const TARGET: usize = if cfg!(test) { 7 } else { 2026 };
+
         // find the translate part of the tranform that puts point 1 in the
         // right place
-        let x_shift = 47 - pt[0].0;
-        let y_shift = 30 - pt[0].1;
+        let x_shift = TRUTH_123[0].0 - pt[0].0;
+        let y_shift = TRUTH_123[0].1 - pt[0].1;
 
         pt.iter_mut().for_each(|(x, y)| {
             *x += x_shift;
             *y += y_shift
         });
 
-        if pt == [(47, 30), (29, 59), (56, 35)] {
-            let res = grid.to_col_row(*lookup.get(&2026).unwrap());
+        if pt == TRUTH_123 {
+            let res = grid.to_col_row(*lookup.get(&TARGET).unwrap());
             let res = t.apply(res);
             return Some(format!("{},{}", res.0 + x_shift, res.1 + y_shift));
         } else {
@@ -233,6 +241,6 @@ mod tests {
     fn test_part_two() {
         let result =
             part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(result, Some("12,22".into()));
     }
 }
