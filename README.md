@@ -23,14 +23,15 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---:  |
-| [Day 1](./src/bin/01.rs) | `51.5µs` | `47.8µs` |
-| [Day 2](./src/bin/02.rs) | `2.6µs` | `25.0ns` |
-| [Day 3](./src/bin/03.rs) | `2.1ms` | `3.5ms` |
-| [Day 4](./src/bin/04.rs) | `380.1µs` | `229.8µs` |
-| [Day 5](./src/bin/05.rs) | `8.0µs` | `7.5ms` |
-| [Day 6](./src/bin/06.rs) | `1.2ms` | `1.4ms` |
+| [Day 1](./src/bin/01.rs) | `48.6µs` | `47.4µs` |
+| [Day 2](./src/bin/02.rs) | `1.1µs` | `31.0ns` |
+| [Day 3](./src/bin/03.rs) | `1.8ms` | `3.4ms` |
+| [Day 4](./src/bin/04.rs) | `314.8µs` | `222.8µs` |
+| [Day 5](./src/bin/05.rs) | `4.9µs` | `7.0ms` |
+| [Day 6](./src/bin/06.rs) | `1.1ms` | `1.3ms` |
+| [Day 7](./src/bin/07.rs) | `244.0µs` | `34.0ms` |
 
-**Total: 16.42ms**
+**Total: 49.48ms**
 <!--- benchmarking table --->
 
 ---
