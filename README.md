@@ -23,16 +23,16 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---:  |
-| [Day 1](./src/bin/01.rs) | `54.5µs` | `47.9µs` |
-| [Day 2](./src/bin/02.rs) | `2.6µs` | `43.0ns` |
-| [Day 3](./src/bin/03.rs) | `1.9ms` | `3.5ms` |
-| [Day 4](./src/bin/04.rs) | `371.4µs` | `232.3µs` |
-| [Day 5](./src/bin/05.rs) | `6.6µs` | `7.2ms` |
-| [Day 6](./src/bin/06.rs) | `1.1ms` | `1.4ms` |
-| [Day 7](./src/bin/07.rs) | `295.5µs` | `35.7ms` |
-| [Day 8](./src/bin/08.rs) | `-` | `-` |
+| [Day 1](./src/bin/01.rs) | `47.2µs` | `47.0µs` |
+| [Day 2](./src/bin/02.rs) | `1.1µs` | `20.0ns` |
+| [Day 3](./src/bin/03.rs) | `1.8ms` | `3.4ms` |
+| [Day 4](./src/bin/04.rs) | `311.4µs` | `221.4µs` |
+| [Day 5](./src/bin/05.rs) | `5.2µs` | `7.1ms` |
+| [Day 6](./src/bin/06.rs) | `1.1ms` | `1.3ms` |
+| [Day 7](./src/bin/07.rs) | `227.2µs` | `32.7ms` |
+| [Day 8](./src/bin/08.rs) | `1.8µs` | `784.0ns` |
 
-**Total: 51.81ms**
+**Total: 48.26ms**
 <!--- benchmarking table --->
 
 ---

@@ -1,6 +1,6 @@
 advent_of_code::solution!(7);
 
-use advent_of_code::{ws, Grid};
+use advent_of_code::ws;
 use itertools::Itertools;
 use nom::{
     branch::alt,
@@ -10,7 +10,7 @@ use nom::{
     sequence::preceded,
     IResult, Parser,
 };
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque};
 use tinyvec::ArrayVec;
 
 type P = (i64, i64);
