@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 
 MONTH=$(date +%m)
 if [[ $MONTH == 12 ]]; then
-    DAY=$(( $(date +%d) ))
+    DAY=$(( 10#$(date +%d) ))   # force base-10 (leading zero would be read as octal)
     (( DAY > 25 )) && DAY=25
 else
     echo "aoc.sh: it's not December — no current puzzle day" >&2
