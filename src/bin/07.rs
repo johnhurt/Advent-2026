@@ -313,8 +313,6 @@ fn constraints(
         .map(|c| (c.target(), c))
         .collect_vec();
 
-    dbg!(constraints_raw.len());
-
     let mut constraints = vec![None; ids.len()];
 
     constraints_raw.iter().copied().for_each(|(i, c)| {
@@ -561,7 +559,7 @@ pub fn part_two(input: &str) -> Option<String> {
             }
         }
 
-        let offenders = dbg!(offending_columns(&matrix));
+        let offenders = offending_columns(&matrix);
 
         if offenders.is_empty() {
             return Some(format!(
