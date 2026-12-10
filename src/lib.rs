@@ -13,7 +13,7 @@ use nom::{
     sequence::{delimited, preceded},
     Parser,
 };
-use strum::{Display, EnumIter, IntoEnumIterator};
+use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
 use tinyvec::TinyVec;
 
 pub type TV4<K> = TinyVec<[K; 4]>;
@@ -52,7 +52,16 @@ where
 }
 
 #[derive(
-    Debug, Default, Clone, Copy, PartialEq, Eq, Hash, EnumIter, Display,
+    Debug,
+    Default,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    Hash,
+    EnumIter,
+    Display,
+    FromRepr,
 )]
 #[repr(u8)]
 pub enum Compass {
