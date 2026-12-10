@@ -10,7 +10,7 @@ use nom::{
     sequence::preceded,
     IResult, Parser,
 };
-use std::collections::{HashMap, VecDeque};
+use std::collections::HashMap;
 use tinyvec::ArrayVec;
 
 type P = (i64, i64);
@@ -42,18 +42,6 @@ enum C<T> {
     },
     #[default]
     _Unused,
-}
-
-#[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
-enum Reqs {
-    Single(usize),
-    Double(usize, usize),
-}
-
-impl Reqs {
-    fn double(i: usize, j: usize) -> Self {
-        Reqs::Double(i.min(j), i.max(j))
-    }
 }
 
 impl<T> C<T> {
@@ -173,14 +161,6 @@ impl C<usize> {
             _ => unreachable!(),
         }
     }
-
-    fn reqs(&self) -> V3<usize> {
-        match *self {
-            C::Between { a, b, .. } => V3::from_iter([a, b]),
-            C::Offset { from, .. } => V3::from_iter([from]),
-            _ => Default::default(),
-        }
-    }
 }
 
 fn parse_line(input: &str) -> IResult<&str, C<String>> {
@@ -256,44 +236,8 @@ fn find(
         }
     }
 
-    // known
-    //     .iter()
-    //     .flatten()
-    //     .for_each(|p| println!("{},{}", p.0, p.1));
     known[target]
 }
-
-// fn fill_reqs(
-//     root: usize,
-//     constraints: &mut [Option<C<usize>>],
-//     reverse: &[V3<C<usize>>],
-// ) {
-//     loop {
-//         let mut seen = HashSet::new();
-//         let mut queue = VecDeque::from_iter([root]);
-//         let mut added = 0;
-
-//         while let Some(curr) = queue.pop_front() {
-//             if let Some(c) = constraints[curr] {
-//                 queue.extend(c.reqs().into_iter().filter(|r| seen.insert(*r)));
-//             } else if let Some(r) = dbg!(reverse[curr]).iter().find(|c| {
-//                 c.reqs().into_iter().all(|r| constraints[r].is_some())
-//             }) {
-//                 constraints[curr] = Some(*r);
-//                 queue.extend(r.reqs().into_iter().filter(|r| seen.insert(*r)));
-//                 added += 1;
-//             } else {
-//                 println!("miss");
-//             }
-
-//             dbg!(&queue);
-//         }
-
-//         if dbg!(added) == 0 {
-//             break;
-//         }
-//     }
-// }
 
 fn constraints(
     input: &str,
@@ -458,53 +402,6 @@ pub fn part_two(input: &str) -> Option<String> {
         }
     }
 
-    // let mut reqs = HashSet::new();
-    let mut queue = VecDeque::from_iter([0]);
-
-    // x is the first row, but we want the next rows to be x's reqs
-    let mut next_col = 2;
-
-    // while let Some(curr) = queue.pop_front() {
-    //     if curr > 0 {
-    //         let x = curr * 2;
-    //         let y = x + 1;
-    //         swap_cols(&mut matrix, x, next_col);
-    //         next_col += 1;
-    //         swap_cols(&mut matrix, y, next_col);
-    //         next_col += 1;
-    //     }
-
-    //     queue.extend(
-    //         dbg!(&full_constraints[curr])
-    //             .iter()
-    //             .copied()
-    //             .flat_map(|c| c.reqs())
-    //             .filter_map(|r| reqs.insert(r).then_some(r)),
-    //     );
-    // }
-
-    // for req_col in reqs.into_iter().flat_map(|i| [i * 2, i * 2 + 1]) {
-    //     swap_cols(&mut matrix, req_col, next_col);
-    //     next_col += 1;
-    //     dbg!(next_col);
-    // }
-    // print_compact_grid(&matrix);
-
-    // let degenerate_columns = (0..matrix[0].len())
-    //     .map(|c| (c, matrix.iter().filter(|r| r[c] != 0).count()))
-    //     .filter_map(|(c, count)| (count < 2).then_some(c))
-    //     .collect_vec();
-
-    // // Move degenerate columns to the back
-    // let mut next_col = v_count - 2;
-
-    // for dc in degenerate_columns {
-    //     swap_cols(&mut matrix, dc, next_col);
-    //     next_col -= 1;
-    // }
-
-    // print_compact_grid(&matrix);
-
     loop {
         for v in 0..e_count {
             // until a valid row/column is found
@@ -581,132 +478,6 @@ pub fn part_two(input: &str) -> Option<String> {
     None
 }
 
-// pub fn part_two_less_old(input: &str) -> Option<String> {
-//     let (ids, constraints) = constraints(input);
-//     let eqs = constraints
-//         .into_iter()
-//         .flatten()
-//         .map(C::to_equations)
-//         .collect_vec();
-
-//     let mut a = Grid::new(
-//         vec![0f64; (eqs.len() * 2) * (ids.len() * 2 + 1)],
-//         ids.len() * 2 + 1,
-//     );
-
-//     let b = a.clone();
-
-//     for (e, Equation { rhs: (x, y), lhs }) in eqs.into_iter().enumerate() {
-//         let ex = e * 2;
-//         let ey = ex + 1;
-
-//         a.data[b.to_index(ids.len() * 2, ex)] = x as f64;
-//         a.data[b.to_index(ids.len() * 2, ey)] = y as f64;
-
-//         for (coef, var) in lhs {
-//             let vx = var * 2;
-//             let vy = vx + 1;
-
-//             a.data[b.to_index(vx, ex)] = coef as f64;
-//             a.data[b.to_index(vy, ey)] = coef as f64;
-//         }
-//     }
-
-//     let a = Matrix::new(a.data, a.height, a.width, Shape::Row);
-
-//     let m = Grid::new(a.rref().into_vec(), ids.len() * 2 + 1);
-
-//     dbg!(m
-//         .rows()
-//         .map(|row| row
-//             .into_iter()
-//             .take(ids.len() * 2)
-//             .filter(|i| **i > 0. || **i < 0.)
-//             .count())
-//         .filter(|c| *c > 1)
-//         .count());
-
-//     let s = ids.get("SHOVEL").unwrap();
-
-//     // m.column(m.width - 1)
-//     //     .tuples::<(_, _)>()
-//     //     .for_each(|((_, x), (_, y))| println!("{x},{y}"));
-
-//     dbg!(m
-//         .rows()
-//         .filter(|row| row[s * 2] == 1.0 || row[s * 2 + 1] == 1.0)
-//         .filter_map(|row| row.last())
-//         .collect_vec());
-//     Some(format!(
-//         "{},{}",
-//         m.data[ids.len() * 2],
-//         m.data[m.width + ids.len() * 2]
-//     ))
-// }
-
-// pub fn part_two_old(input: &str) -> Option<String> {
-//     let (ids, mut constraints) = constraints(input);
-//     //let mut reverse = vec![V3::default(); constraints.len()];
-//     let mut knowns = vec![None; ids.len()];
-//     let mut known_keys = HashSet::new();
-
-//     // let known_pairs = Ha
-//     let mut unused = HashMap::<Reqs, Vec<C<usize>>>::new();
-
-//     for c in constraints.iter().flatten() {
-//         if let C::At(v, p) = c {
-//             knowns[*v] = Some(*p);
-//             known_keys.insert(Reqs::Single(*v));
-
-//             known_keys.extend(knowns.iter().enumerate().filter_map(
-//                 |(i, p)| p.is_some().then_some(Reqs::double(*v, i)),
-//             ));
-//         }
-//         for r in c.reverse().into_iter().chain(Some(*c)) {
-//             let Some(reqs) = r.reqs() else {
-//                 continue;
-//             };
-//             unused
-//                 .entry(reqs)
-//                 .and_modify(|rs| rs.push(r))
-//                 .or_insert_with(|| vec![r]);
-//         }
-//     }
-
-//     let root = *ids.get("X").unwrap();
-
-//     while knowns[root].is_none() {
-//         let mut changed = 0;
-
-//         for c in unused
-//             .extract_if(|r, c| known_keys.contains(r))
-//             .map(|(_, c)| c)
-//             .flatten()
-//             .collect_vec()
-//         {
-//             dbg!(unused.len());
-
-//             let p = c.eval(&knowns).unwrap();
-//             let v = c.target();
-//             knowns[v] = Some(p);
-//             known_keys.insert(Reqs::Single(v));
-
-//             known_keys.extend(knowns.iter().enumerate().filter_map(
-//                 |(i, p)| p.is_some().then_some(Reqs::double(v, i)),
-//             ));
-
-//             changed += 1;
-//         }
-
-//         if changed == 0 {
-//             panic!();
-//         }
-//     }
-
-//     let p = knowns[root].unwrap();
-//     Some(format!("{},{}", p.0, p.1))
-// }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -722,6 +493,6 @@ mod tests {
     fn test_part_two() {
         let result =
             part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(result, Some("10606,13707".into()));
     }
 }

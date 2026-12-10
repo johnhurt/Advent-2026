@@ -348,9 +348,9 @@ impl<T> Grid<T> {
         }
     }
 
-    pub fn map<F, U>(self, f: F) -> Grid<U>
+    pub fn map<F, U>(&self, f: F) -> Grid<U>
     where
-        F: FnMut(T) -> U,
+        F: FnMut(&T) -> U,
     {
         let Grid {
             data,
@@ -362,8 +362,8 @@ impl<T> Grid<T> {
 
         Grid {
             data,
-            width,
-            height,
+            width: *width,
+            height: *height,
         }
     }
 }
