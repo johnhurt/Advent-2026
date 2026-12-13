@@ -1,7 +1,7 @@
 mod day;
 pub mod template;
 
-use std::ops::Range;
+use std::{fs::File, io::BufWriter, io::Write, ops::Range, path::Path};
 
 pub use day::*;
 
@@ -191,6 +191,20 @@ where
                 "{}",
                 row.iter().map(|t| char::from(*t)).collect::<String>()
             )
+        });
+    }
+
+    pub fn print_to_file(&self, path: impl AsRef<Path>) {
+        let f = File::create(path).unwrap();
+        let mut writer = BufWriter::new(f);
+
+        self.rows().for_each(|row| {
+            writeln!(
+                &mut writer,
+                "{}",
+                row.iter().map(|t| char::from(*t)).collect::<String>()
+            )
+            .unwrap()
         });
     }
 }
